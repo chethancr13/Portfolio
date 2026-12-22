@@ -1,0 +1,334 @@
+// =============================================================================
+// Architectural Monograph Motion System
+// Refined studio drafting entrances, floating depth, pulsing datum telemetry,
+// animated registration ticks, and tactile hover micro-interactions.
+// =============================================================================
+
+@keyframes archFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archRuleDraw {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes archFloatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes archOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes archPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(160, 97, 97, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(160, 97, 97, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(160, 97, 97, 0);
+  }
+}
+
+@keyframes archLiveDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes archShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 1. Scroll-Triggered Staggered Reveal
+// -----------------------------------------------------------------------------
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Keep hero visible immediately on initial load with graceful cascade
+.hero-spread {
+  opacity: 1 !important;
+  transform: none !important;
+
+  .hero-plate-header .plate-title-lockup {
+    animation: archFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+
+  .hero-plate-header .plate-subtitle {
+    animation: archFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+
+  .hero-plate-header .plate-meta-row {
+    animation: archFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  .hero-plate-header .plate-lead {
+    animation: archFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .hero-portrait-stage {
+    animation: archFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .hero-social-bar {
+    animation: archFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+  }
+
+  .analysis-circle-item {
+    animation: archFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.14 + $i * 0.07}s;
+      }
+    }
+  }
+
+  .monograph-toc li {
+    animation: archFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @for $i from 1 through 7 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.22 + $i * 0.05}s;
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 2. Ambient Living Architectural Elements
+// -----------------------------------------------------------------------------
+.analysis-circle-svg {
+  animation: archFloatGentle 6s ease-in-out infinite;
+}
+
+.analysis-circle-item:nth-child(even) .analysis-circle-svg {
+  animation-delay: -2.2s;
+  animation-duration: 7.2s;
+}
+
+.analysis-circle-item:nth-child(3n) .analysis-circle-svg {
+  animation-delay: -4s;
+  animation-duration: 6.6s;
+}
+
+// Subtle slow rotation on background drafting compass rings
+.parallax-backdrop .layer-grid circle[stroke-dasharray] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: archOrbitSlow 90s linear infinite;
+}
+
+// Live pulsing nodes on Proof Chain & Career History Datum Timeline
+.proof-axis-node {
+  animation: archPulseRing 3s ease-out infinite;
+}
+
+.proof-stage-header:nth-child(2n) .proof-axis-node {
+  animation-delay: 0.7s;
+}
+
+.proof-stage-header:nth-child(3n) .proof-axis-node {
+  animation-delay: 1.4s;
+}
+
+.datum-marker .datum-dot {
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.datum-entry:hover .datum-marker .datum-dot {
+  transform: scale(1.35);
+  background-color: var(--accent-rose);
+  border-color: var(--accent-rose);
+  box-shadow: 0 0 0 6px rgba(160, 97, 97, 0.16);
+}
+
+// Animated drafting rule inside running headers
+.sheet-running-header {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background-color: var(--ink);
+    opacity: 0.22;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    transform-origin: left;
+  }
+}
+
+.arch-sheet.is-revealed .sheet-running-header::after,
+.hero-spread .sheet-running-header::after {
+  transform: scaleX(1);
+}
+
+// Live status dot next to "Open to Opportunities"
+.tb-val.accent-sage::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-sage);
+  margin-right: 7px;
+  vertical-align: middle;
+  animation: archLiveDot 2.2s ease-in-out infinite;
+}
+
+// -----------------------------------------------------------------------------
+// 3. Tactile Hover Micro-Interactions
+// -----------------------------------------------------------------------------
+.arch-sheet {
+  &:hover::before,
+  &:hover::after {
+    opacity: 0.72;
+    width: 24px;
+    height: 24px;
+  }
+
+  &::before,
+  &::after {
+    transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+}
+
+// Expanding corner registration marks on Hero portrait frame
+.hero-portrait-frame {
+  &:hover .corner-tick {
+    border-color: var(--accent-rose);
+    width: 14px;
+    height: 14px;
+  }
+
+  .corner-tick {
+    transition: border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
+  }
+}
+
+// Crisp light-sweep shimmer on primary CTA buttons
+.project-inspect-link,
+.arch-submit-btn {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.26),
+      transparent
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  &:hover::before {
+    animation: archShimmer 0.75s ease forwards;
+  }
+}
+
+// Subtle zoom on real event & V-GPU output photographs
+.featured-img-box img,
+.vgpu-out-img-box img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-photo-frame:hover .featured-img-box img,
+.vgpu-out-card:hover .vgpu-out-img-box img {
+  transform: scale(1.035);
+}
+
+// Bench bar fill animation
+.cad-bench-rows .bench-bar i {
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-sheet.reveal-item:not(.is-revealed) .cad-bench-rows .bench-bar i {
+  transform: scaleX(0);
+}
+
+.arch-sheet.is-revealed .cad-bench-rows .bench-bar i {
+  transform: scaleX(1);
+}
+
+// -----------------------------------------------------------------------------
+// 4. Accessibility — Reduced Motion
+// -----------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-spread * {
+    animation: none !important;
+  }
+
+  .analysis-circle-svg,
+  .parallax-backdrop .layer-grid circle,
+  .proof-axis-node,
+  .tb-val.accent-sage::before {
+    animation: none !important;
+  }
+}

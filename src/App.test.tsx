@@ -5,5 +5,5 @@ import App from './App';
 test('renders portfolio shell', () => {
   render(<App />);
   expect(screen.getAllByText('Chethan R').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('Expertise').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Skills').length).toBeGreaterThan(0);
 });

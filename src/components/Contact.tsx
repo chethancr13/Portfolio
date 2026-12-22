@@ -1,13 +1,10 @@
 import React, { useRef, useState } from 'react';
-import '../assets/styles/Contact.scss';
-// import emailjs from '@emailjs/browser';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import SendIcon from '@mui/icons-material/Send';
-import TextField from '@mui/material/TextField';
+import { ScaleBar } from './ArchDiagrams';
+import '../assets/styles/Contact.scss';
 
 function Contact() {
-
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [message, setMessage] = useState<string>('');
@@ -24,92 +21,133 @@ function Contact() {
     setNameError(name === '');
     setEmailError(email === '');
     setMessageError(message === '');
-
-    /* Uncomment below if you want to enable the emailJS */
-
-    // if (name !== '' && email !== '' && message !== '') {
-    //   var templateParams = {
-    //     name: name,
-    //     email: email,
-    //     message: message
-    //   };
-
-    //   console.log(templateParams);
-    //   emailjs.send('service_id', 'template_id', templateParams, 'api_key').then(
-    //     (response) => {
-    //       console.log('SUCCESS!', response.status, response.text);
-    //     },
-    //     (error) => {
-    //       console.log('FAILED...', error);
-    //     },
-    //   );
-    //   setName('');
-    //   setEmail('');
-    //   setMessage('');
-    // }
   };
 
   return (
-    <div id="contact">
-      <div className="items-container">
-        <div className="contact_wrapper">
-          <h1>Contact Me</h1>
-          <p>Got a project waiting to be realized? Let's collaborate and make it happen!</p>
+    <section className="sheet-wrapper" id="contact">
+      <div className="arch-sheet contact-sheet">
+        <div className="sheet-running-header">
+          <span>SECTION 07 · <span className="running-accent">CORRESPONDENCE &amp; INQUIRY</span></span>
+          <span>SHEET 07 / 07</span>
+        </div>
+
+        <div className="contact-spread-grid">
+          {/* Left Architectural Title Block */}
+          <div className="contact-meta-col">
+            <div className="plate-header">
+              <div className="plate-title-lockup">
+                <span className="plate-numeral" aria-hidden="true">07</span>
+                <h1 className="plate-title">Contact Me</h1>
+              </div>
+              <p className="plate-subtitle">Collaboration &amp; Project Inquiries</p>
+              <p className="plate-lead">
+                Got a project waiting to be realized? Let's collaborate and make it happen!
+              </p>
+            </div>
+
+            <div className="title-block-table">
+              <div className="tb-row">
+                <span className="tb-label">AUTHOR</span>
+                <span className="tb-val">Chethan R</span>
+              </div>
+              <div className="tb-row">
+                <span className="tb-label">EDUCATION</span>
+                <span className="tb-val">B.E. CSD · KSIT (2024–2027)</span>
+              </div>
+              <div className="tb-row">
+                <span className="tb-label">EMAIL</span>
+                <span className="tb-val">
+                  <a href="mailto:chethancr55621@gmail.com">chethancr55621@gmail.com</a>
+                </span>
+              </div>
+              <div className="tb-row">
+                <span className="tb-label">PHONE</span>
+                <span className="tb-val">
+                  <a href="tel:+916363649180">+91 6363649180</a>
+                </span>
+              </div>
+              <div className="tb-row">
+                <span className="tb-label">LOCATION</span>
+                <span className="tb-val">Bengaluru, India</span>
+              </div>
+              <div className="tb-row">
+                <span className="tb-label">STATUS</span>
+                <span className="tb-val accent-sage">Open to Opportunities</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Minimalist Drafting Form */}
           <Box
             ref={form}
             component="form"
             noValidate
             autoComplete="off"
-            className='contact-form'
+            className="contact-form"
+            onSubmit={sendEmail}
           >
-            <div className='form-flex'>
-              <TextField
-                required
-                id="outlined-required"
-                label="Your Name"
-                placeholder="What's your name?"
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                }}
-                error={nameError}
-                helperText={nameError ? "Please enter your name" : ""}
-              />
-              <TextField
-                required
-                id="outlined-required"
-                label="Email / Phone"
-                placeholder="How can I reach you?"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                }}
-                error={emailError}
-                helperText={emailError ? "Please enter your email or phone number" : ""}
-              />
+            <div className="form-flex">
+              <div className={`arch-field ${nameError ? 'has-error' : ''}`}>
+                <label htmlFor="contact-name">01 · Your Name *</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  placeholder="What's your name?"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (nameError) setNameError(false);
+                  }}
+                />
+                {nameError && <span className="field-error">Please enter your name</span>}
+              </div>
+
+              <div className={`arch-field ${emailError ? 'has-error' : ''}`}>
+                <label htmlFor="contact-email">02 · Email / Phone *</label>
+                <input
+                  id="contact-email"
+                  type="text"
+                  placeholder="How can I reach you?"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (emailError) setEmailError(false);
+                  }}
+                />
+                {emailError && <span className="field-error">Please enter your email or phone number</span>}
+              </div>
             </div>
-            <TextField
-              required
-              id="outlined-multiline-static"
-              label="Message"
-              placeholder="Send me any inquiries or questions"
-              multiline
-              rows={10}
-              className="body-form"
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value);
-              }}
-              error={messageError}
-              helperText={messageError ? "Please enter the message" : ""}
-            />
-            <Button variant="contained" endIcon={<SendIcon />} onClick={sendEmail}>
-              Send
-            </Button>
+
+            <div className={`arch-field ${messageError ? 'has-error' : ''}`}>
+              <label htmlFor="contact-message">03 · Message *</label>
+              <textarea
+                id="contact-message"
+                rows={7}
+                placeholder="Send me any inquiries or questions"
+                value={message}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (messageError) setMessageError(false);
+                }}
+              />
+              {messageError && <span className="field-error">Please enter the message</span>}
+            </div>
+
+            <div className="contact-submit-row">
+              <button type="submit" className="arch-submit-btn">
+                <span>Send Inquiry</span>
+                <SendIcon fontSize="small" />
+              </button>
+            </div>
           </Box>
         </div>
+
+        <div className="sheet-running-footer">
+          <ScaleBar label="END OF MONOGRAPH" showNorth />
+          <span>DWG NO. DE-07</span>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
